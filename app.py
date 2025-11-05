@@ -140,6 +140,22 @@ def mostrar_dispositivos_html():
     return render_template_string(html, dispositivos=dispositivos)
 
 
+@app.route('/dispositivos', methods=['POST'])
+def agregar_dispositivo():
+    data = request.get_json()
+    if not data or "id" not in data:
+        return jsonify({"error": "Faltan datos o ID"}), 400
+
+
+    dispositivos[data["id"]] = data
+    return jsonify({"mensaje": "Dispositivo agregado", "dispositivo": data}), 201
+
+
+
+
+
+
+
 
 
 if __name__ == '__main__':
